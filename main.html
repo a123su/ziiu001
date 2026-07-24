@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户信息管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="main-page">
+    <!-- 顶部横幅 -->
+    <header class="top-banner">
+        <h1>用户信息管理系统</h1>
+        <div class="user-info">
+            <span id="currentUser">admin</span>
+            <button id="logoutBtn" class="btn-logout">退出</button>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- 左侧导航栏 -->
+        <nav class="sidebar">
+            <div class="nav-item active" data-tab="user-manage">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <span>用户管理</span>
+            </div>
+            <div class="nav-item" data-tab="upload-data">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+                <span>上传数据</span>
+            </div>
+            <div class="nav-item" data-tab="add-user">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span>添加用户</span>
+            </div>
+            <div class="nav-item" data-tab="logout">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                </svg>
+                <span>账号登出</span>
+            </div>
+        </nav>
+
+        <!-- 右侧内容区 -->
+        <main class="content-area">
+            <!-- 用户管理面板 -->
+            <div class="panel active" id="panel-user-manage">
+                <!-- 搜索栏 -->
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="请输入用户编号进行查询...">
+                    <button id="searchBtn" class="btn-search">搜索</button>
+                    <div class="help-icon" title="使用说明">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                            <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>
+                        </svg>
+                        <span>使用说明</span>
+                    </div>
+                </div>
+
+                <!-- 数据显示区域 -->
+                <div class="data-display">
+                    <div class="table-header">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:60px">序号</th>
+                                    <th style="width:100px">编号</th>
+                                    <th style="width:120px">姓名</th>
+                                    <th style="width:80px">性别</th>
+                                    <th style="width:180px">微信号</th>
+                                    <th style="width:150px">手机号</th>
+                                    <th style="width:150px">操作</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                    <div class="table-body" id="userTableBody">
+                        <!-- 数据行由JS动态渲染 -->
+                    </div>
+                </div>
+
+                <!-- 分页 -->
+                <div class="pagination">
+                    <span id="totalCount">共 0 条记录</span>
+                    <button id="prevPage">上一页</button>
+                    <span id="currentPage">1</span> / <span id="totalPage">1</span>
+                    <button id="nextPage">下一页</button>
+                </div>
+            </div>
+
+            <!-- 上传数据面板 -->
+            <div class="panel" id="panel-upload-data">
+                <div class="upload-area">
+                    <h2>上传数据</h2>
+                    <p class="upload-desc">支持 CSV / JSON 格式文件批量导入用户数据</p>
+                    <div class="upload-box" id="uploadBox">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="#1a3a5c">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z"/>
+                        </svg>
+                        <p>拖拽文件到此处，或 <label for="fileInput" class="file-label">点击上传</label></p>
+                        <p class="upload-hint">CSV格式：编号,姓名,性别,微信号,手机号</p>
+                        <input type="file" id="fileInput" accept=".csv,.json,.txt" hidden>
+                    </div>
+                    <div class="upload-result" id="uploadResult"></div>
+                </div>
+            </div>
+
+            <!-- 添加用户面板 -->
+            <div class="panel" id="panel-add-user">
+                <div class="add-user-form">
+                    <h2>添加用户</h2>
+                    <form id="addUserForm">
+                        <div class="form-row">
+                            <label for="u-id">用户编号 <span class="required">*</span></label>
+                            <input type="text" id="u-id" placeholder="请输入用户编号" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="u-name">姓名 <span class="required">*</span></label>
+                            <input type="text" id="u-name" placeholder="请输入姓名" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="u-gender">性别 <span class="required">*</span></label>
+                            <select id="u-gender" required>
+                                <option value="">请选择性别</option>
+                                <option value="男">男</option>
+                                <option value="女">女</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label for="u-wechat">微信号</label>
+                            <input type="text" id="u-wechat" placeholder="请输入微信号">
+                        </div>
+                        <div class="form-row">
+                            <label for="u-phone">手机号 <span class="required">*</span></label>
+                            <input type="tel" id="u-phone" placeholder="请输入手机号" required pattern="[0-9]{11}">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">确认添加</button>
+                            <button type="reset" class="btn-secondary">重置</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 编辑弹窗 -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <h3>编辑用户信息</h3>
+            <form id="editUserForm">
+                <div class="form-row">
+                    <label for="e-id">用户编号</label>
+                    <input type="text" id="e-id" disabled>
+                </div>
+                <div class="form-row">
+                    <label for="e-name">姓名</label>
+                    <input type="text" id="e-name" required>
+                </div>
+                <div class="form-row">
+                    <label for="e-gender">性别</label>
+                    <select id="e-gender">
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="e-wechat">微信号</label>
+                    <input type="text" id="e-wechat">
+                </div>
+                <div class="form-row">
+                    <label for="e-phone">手机号</label>
+                    <input type="tel" id="e-phone" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">保存</button>
+                    <button type="button" class="btn-secondary" id="cancelEdit">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 确认删除弹窗 -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal small">
+            <h3>确认删除</h3>
+            <p id="confirmText">确定要删除该用户吗？</p>
+            <div class="form-actions">
+                <button class="btn-danger" id="confirmDelete">确认删除</button>
+                <button class="btn-secondary" id="cancelDelete">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
